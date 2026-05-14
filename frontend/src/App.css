@@ -1,0 +1,175 @@
+/* App.css - Additional component styles */
+.App {
+    min-height: 100vh;
+    background-color: hsl(240 10% 3.9%);
+}
+
+/* Stat card styles */
+.stat-card {
+    background: linear-gradient(135deg, hsl(240 10% 6%) 0%, hsl(240 10% 4%) 100%);
+    border: 1px solid hsl(240 3.7% 15.9%);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: hsl(24.6 95% 53.1% / 0.5);
+    transform: translateY(-2px);
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(24.6 95% 53.1% / 0.1);
+    color: hsl(24.6 95% 53.1%);
+}
+
+/* Photo gallery */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.photo-item {
+    aspect-ratio: 1;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: hsl(240 3.7% 15.9%);
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.photo-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Search input */
+.search-input {
+    background: hsl(240 3.7% 12%);
+    border: 1px solid hsl(240 3.7% 15.9%);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    color: hsl(0 0% 98%);
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: hsl(24.6 95% 53.1%);
+    box-shadow: 0 0 0 2px hsl(24.6 95% 53.1% / 0.1);
+}
+
+.search-input::placeholder {
+    color: hsl(240 5% 50%);
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: hsl(240 3.7% 12%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: hsl(240 5% 50%);
+}
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        hsl(240 3.7% 12%) 0%,
+        hsl(240 3.7% 18%) 50%,
+        hsl(240 3.7% 12%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 0.375rem;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Chart container */
+.chart-container {
+    background: hsl(240 10% 5%);
+    border: 1px solid hsl(240 3.7% 15.9%);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+/* Button glow on hover */
+.btn-glow:hover {
+    box-shadow: 0 0 15px hsl(24.6 95% 53.1% / 0.4);
+}
+
+/* Data table */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: hsl(240 5% 64.9%);
+    background: hsl(240 3.7% 12%);
+    border-bottom: 1px solid hsl(240 3.7% 15.9%);
+}
+
+.data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid hsl(240 3.7% 12%);
+    vertical-align: middle;
+}
+
+.data-table tr:hover td {
+    background: hsl(240 3.7% 8%);
+}
+
+/* Numeric alignment */
+.text-numeric {
+    font-family: 'JetBrains Mono', monospace;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}

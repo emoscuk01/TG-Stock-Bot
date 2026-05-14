@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  # Python Telegram Bot Service
+  bot:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tire-bot
+    restart: unless-stopped
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=tire_inventory
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - BENIMPOS_BRANCH_ID=${BENIMPOS_BRANCH_ID}
+      - BENIMPOS_API_KEY=${BENIMPOS_API_KEY}
+      - BENIMPOS_SECRET_KEY=${BENIMPOS_SECRET_KEY}
+    volumes:
+      - tire_media:/app/media/tires
+    depends_on:
+      - mongodb
+    networks:
+      - tire-network
+
+  # FastAPI Backend Service
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.api
+    container_name: tire-api
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=tire_inventory
+      - CORS_ORIGINS=*
+    volumes:
+      - tire_media:/app/media/tires
+    depends_on:
+      - mongodb
+    networks:
+      - tire-network
+
+  # MongoDB Service
+  mongodb:
+    image: mongo:7.0
+    container_name: tire-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - tire-network
+
+  # Mongo Express - Web-based MongoDB admin
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: tire-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_MONGODB_PORT=27017
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin123
+    depends_on:
+      - mongodb
+    networks:
+      - tire-network
+
+  # React Frontend Service (Optional - for production)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tire-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8001
+    depends_on:
+      - api
+    networks:
+      - tire-network
+
+networks:
+  tire-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    name: tire_mongodb_data
+  mongodb_config:
+    name: tire_mongodb_config
+  tire_media:
+    name: tire_media_storage
